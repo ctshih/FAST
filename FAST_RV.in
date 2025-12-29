@@ -1,0 +1,222 @@
+[Necessary]
+Image_File_Name=raw_image.am
+Intensity_Threshold=1
+
+[Optional]
+Image_File_Path=C:\FAST
+Tracing_Mode=INPUT
+Segment_Size_Threshold=1
+Branch_Size_Threshold=1
+Branch_Number_Threshold=0
+Boundary_Field_Dominate=NO
+Center_Mode=CP
+Forward_Checking_Number=15
+Backward_Checking_Number=10
+Starting_Mode=BF_MAX
+Starting_X=331
+Starting_Y=471
+Starting_Z=387.5
+
+[Bulge checking (optional)]
+Eliminate_Zero_Branch=YES
+Do_Bulge_Checking=NO
+Length_Dominate_For_Bulge_Checking=NO
+Max_Bulge_Length_Threshold=3.0
+Min_Bulge_Length_Threshold=2.0
+Max_Bulge_Size_Threshold=2.0
+Min_Bulge_Size_Threshold=1.0
+
+[Output setting (optional)]
+Output_SWC=YES
+CP#_Gap=1
+Do_Completeness_Comparing=NO
+Output_Branch_Results=YES
+Output_Branch_Results_Into_One_File=YES
+Output_Branch_ID=NO
+Output_Boundary_Field=YES
+Output_Source_Field=NO
+Output_Center_Field=NO
+Output_Reconstructed_Data=NO
+Silence_Mode=NO
+
+[AM file setting (optional)]
+LineSegments_Width=1
+LineSegments_Smooth=1000
+Landmarks_Size=0.2
+
+
+;***** End of file ****************************************************
+;
+;Note:
+;
+; 1. "[Necessary]" means these items must exist in this input file. And data
+;    for these items must be provided, they might be file name, setting,
+;    values, ... etc.
+; 2. "[Optional]" means these items may exist or not depending on the demand.
+;    If some of these items are missing, then the default setting will be
+;    used in the program.
+;
+;----------------------------------------------------------------------
+;
+;Description:
+;
+;----- [Necessary] ---------------------------------------
+;
+; Image_File_Name=***** -> "*****" is the image file name.
+;                          Note: the file name CAN NOT contain any "space"
+;                                and any path information. Please use
+;                                "Image_File_Path" to set the path
+;                                information if necessary.
+;
+; Intensity_Threshold=... -> intensity threshold for voxels.
+;
+;
+;----- [Optional] ----------------------------------------
+;
+; Image_File_Path=... -> the path of image. If image file is in the same path
+;                        of the main program, then remove this item or put an
+;                        empty string here.
+;
+; Tracing_Mode=...   -> tracing mode.
+;             =INPUT -> trace the segment with the given starting point. If
+;                       the "Starting_Mode" is not "INPUT" or the starting
+;                       point is not on any segment, then only the max.
+;                       segment will be traced.
+;             =MAX   -> trace the max. segment. Default setting.
+;             =ALL   -> trace all available segment(s).
+;
+; Segment_Size_Threshold=... -> Segment size threshold. This item is only used
+;                               when "Tracing_Mode=ALL".
+;
+; Branch_Size_Threshold=# -> #=integer, use this value as branch size
+;                            threshold.
+;                         -> 0.0 < # < 1.0, the ratio of cross-section area
+;                            of current fiber, i.e. use this cross-section
+;                            area ratio as branch size cut-off.
+
+;
+; Branch_Number_Threshold=# -> #=integer, use this value as branch number
+;                              threshold. Default setting for max. branch
+;                              number is "2^26", i.e. 67108864.
+
+
+;
+; Boundary_Field_Dominate=... -> "YES" or "NO", use boundary field
+;                                dominated mode or not for determining the
+;                                center point. Default setting is "NO".
+;
+; Center_Mode=... -> center point determination mode.
+;
+;            =CP  -> use the voxel with strong intensity and max. boundary
+;                    field as center point. It depends on flag
+;                    "Boundary_Field_Dominate". Default setting.
+;            =CM  -> use the center mass of codelet as center point.
+;
+; Forward_Checking_Number=# -> the number of forward checking. Do the forward
+;                              checking by this number for a branch whose
+;                              size is smaller than the branch size threshold
+;                              Default setting is "5".
+;
+; Backward_Checking_Number=# -> the number of backward checking. Do the
+;                               backward checking by this number for branch
+;                               point. Default setting is "5".
+;
+; Starting_Mode=...    -> starting mode.
+;
+;              =INPUT  -> do tracing for the max. segment from the given
+;                         starting point.
+;              =VERTEX -> do tracing for the target segment from the vertex
+;                         of voxels which is chosen by program. Default
+;                         setting.
+;              =BF_MAX -> do tracing for the target segment from the voxel
+;                         with max. boundary field and strong intensity.
+;              =I_MAX  -> do tracing for the target segment from the voxel
+;                         with strong intensity and max. boundary field.
+;              =SOMA   -> do tracing for the target segment from soma.
+;
+; Starting_X=... -> these three values are used only when
+; Starting_Y=... -> "Starting_Mode=INPUT". When "Starting_Mode=INPUT", these
+; Starting_Z=... -> three coordinates must be provided, or the program will
+;                   stop and throw an error message.
+;
+;
+;----- [Bulge checking (optional)] -----------------------
+;
+; Eliminate_Zero_Branch=... -> "YES" or "NO", eliminate branch with zero
+;                              center point or not. Default setting is "YES".
+;
+; Do_Bulge_Checking=... -> "YES" or "NO", do bulge checking or not. Default
+;                          setting is "YES".
+;
+; Length_Dominate_For_Bulge_Checking= ... -> "YES" or "NO", use length
+;                                            dominated mode or not for bulge
+;                                            checking. Default setting is
+;                                            "YES".
+;
+; Max_Bulge_Length_Threshold=... -> max. threshold of bulge length, ratio in
+;                                   radius.
+; Min_Bulge_Length_Threshold=... -> min. threshold of bulge length, ratio in
+;                                   radius.
+; Max_Bulge_Size_Threshold=...   -> max. threshold of bulge size, ratio in
+;                                   codelet volume.
+; Min_Bulge_Size_Threshold=...   -> min. threshold of bulge size, ratio in
+;                                   codelet volume.
+;                                   Note : these four values are used for the
+;                                          thresholds of bulge checking. When
+;                                          "Do_Bulge_Checking=YES", these
+;                                          values must be provided.
+;
+;
+;----- [Output setting (optional)] -----------------------
+;
+; Output_SWC=... -> "YES" or "NO", output SWC file or not. Default setting
+;                   is "YES".
+;
+; CP_Gap=... -> Gap of center points in SWC and line segment files. Default
+;               setting is "5".
+;
+; Do_Completeness_Comparing=... -> "YES" or "NO", do completeness comparing
+;                                  or not. Default setting is "YES".
+;
+; Output_Branch_Results=... -> "YES" or "NO", output branch results, i.e.
+;                              the detail information for each branch.
+;                              Default setting is "YES".
+;
+; Output_Branch_Results_Into_One_File=... -> "YES" or "NO", output branch
+;                                            into one file or not. Default
+;                                            setting is "YES".
+;
+; Output_Branch_ID=... -> "YES" or "NO", output branch ID. Default setting is
+;                         "NO".
+;
+; Output_Boundary_Field=... -> "YES" or "NO", output boundary field. Default
+;                              setting is "NO".
+;
+; Output_Source_Field=... -> "YES" or "NO", output source field. Default
+;                            setting is "NO".
+;
+; Output_Center_Field=... -> "YES" or "NO", output center field. Default
+;                            setting is "NO".
+;
+; Output_Reconstructed_Data=... -> "YES" or "NO", output reconstructed data.
+;                                  Default setting is "NO".
+;
+; Silence_Mode=... -> "YES" or "NO", output information on screen or not.
+;                     Default setting is "NO".
+;
+;
+;----- [AM file setting (optional)] ----------------------
+;
+; LineSegments_Width=... -> width of line segments in Amira file. Default
+;                           setting is "1".
+;
+; LineSegments_Smooth=... -> smooth of line segments in Amira file. Default
+;                            setting is "1000".
+;
+; Landmarks_Size=... -> size of landmarks in Amira file. Default setting is
+;                       "0.2".
+;
+;
+; Nan-yow Chen @ 20140513
+;
+;
